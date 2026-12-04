@@ -3,7 +3,7 @@
 # AIエージェント設定ファイル（CLAUDE.md / AGENTS.md / MEMORY.md）週次ウォッチ
 
 ## 📌 今週のハイライト
-- Claude Code が v2.1.333〜v2.1.336 の4リリース。組織管理（Enterprise Admin Console）からの**フック配布**、新しい **`Interrupt` フック**、`allowedAdminConsoleOrgUUIDs` 設定が追加。
+- Claude Code が v2.1.333〜v2.1.337 の5リリース。最新の v2.1.337 では `/plugin install <gitアドレス>` が可能に。組織管理（Enterprise Admin Console）からの**フック配布**、新しい **`Interrupt` フック**、`allowedAdminConsoleOrgUUIDs` 設定が追加。
 - 圧縮（コンパクション。長い会話を要約してコンテキストを節約する処理）まわりの修正が継続。`/import` が非UTF-8の既存 CLAUDE.md を壊す不具合も修正。
 - OpenAI Codex は正式版 v0.174.0。`/status` の詳細レポート化、署名付きリモートプラグインの検証を追加。次版 v0.176 系のアルファが日次で量産中。
 - AGENTS.md 規格リポジトリ自体は今週コミットなし（最終更新 2026-09-10）。ただし対応ツールは広く定着。
@@ -12,6 +12,11 @@
 ## 📝 Claude Code の更新（設定ファイル・メモリ・フック・サブエージェント関連）
 リリース一覧: https://github.com/anthropics/claude-code/releases
 
+- **v2.1.337（12/4）**
+  - ターミナルで `/plugin install <git アドレス>`（`git@`・`https://`・`owner/repo` 形式）によりプラグインを導入してすぐ使える。
+  - フックが受け取る MCP サーバー情報に `built_in`（Desktop 自身のサーバーか）を追加。
+  - 修正: `git status` が遅いフォルダで圧縮後に git のブランチ／状態を失う問題、worktree／サブエージェントが `tests/eval` のようなパスを含むコマンドを拒否する問題、圧縮前のメッセージがフルスクリーンで消える問題。
+  - https://github.com/anthropics/claude-code/releases/tag/v2.1.337
 - **v2.1.336（12/3）**
   - 組織が Enterprise Admin Console で管理する設定に、**フックとステータスライン**を含められるように。
   - 管理設定 `allowedAdminConsoleOrgUUIDs` 追加。サインイン後に組織設定を適用しつつ、`forceLoginOrgUUID` と違い API キー／トークンの利用も許可する。
@@ -34,10 +39,10 @@
   - リモートプラグインの導入・更新時に、署名付きアーカイブのダイジェストと署名を**展開前に検証**（供給網攻撃への備え）。
   - サブエージェント向けの非同期メッセージ（オプトイン）など。
   - https://github.com/openai/codex/releases/tag/rust-v0.174.0
-- プレリリース: rust-v0.175.0-alpha.22〜28、rust-v0.176.0-alpha.1〜7（12/3〜12/4）。アルファ版は実験用なので、通常利用は正式版を。
+- プレリリース: rust-v0.175.0-alpha.24〜28、rust-v0.176.0-alpha.1〜9（12/3〜12/4）。アルファ版は実験用なので、通常利用は正式版を。
 
 ## 📐 AGENTS.md 規格の動き
-- agentsmd/agents.md（Organization、MIT、Star 25,857、作成 2025-08-19、最終push 2026-09-10）は**今週コミットなし**。規格自体は安定期とみられる（筆者の見立て）。
+- agentsmd/agents.md（Organization、MIT、Star 25,858、作成 2025-08-19、最終push 2026-09-10）は**今週コミットなし**。規格自体は安定期とみられる（筆者の見立て）。
 - 対応状況（第三者の整理、各社公式ドキュメントを根拠としている）: Codex・Cursor・Copilot CLI・OpenCode は既定で読む。Claude Code は v2.1.277 以降で、プロジェクトに CLAUDE.md が無い場合に読む。Gemini CLI は `context.fileName` で追加設定が必要。
   - https://2prompt.app/compatibility/ / https://noteheld.com/guides/one-agents-md-for-every-agent
 - Codex は合計 32 KiB（`project_doc_max_bytes`）に達すると以降のファイルを読み込まない。v0.168.0 で超過時の警告が追加済み。 https://learn.chatgpt.com/docs/agent-configuration/agents-md
@@ -50,11 +55,11 @@
 5. **安全面:** API キー・認証情報・接続文字列・詳細な脆弱性情報は CLAUDE.md に書かない（システムプロンプトの一部になるため）。 https://claude.com/resources/articles/using-claude-md-files また禁止事項は「Never ～」の禁止形で書くと意図が明確（出典: https://codexguild.com/blog/claude-md-agents-md-best-practices ）。
 
 ### 人気のコンテキスト／ハーネス系リポジトリ（取得時点）
-- affaan-m/ECC — Star 316,384 / MIT / 作成 2026-01-18 / 最終更新 2026-12-01 / User
-- deepseek-ai/deepseek-harness — Star 290,910 / MIT / 作成 2026-08-13 / 最終更新 2026-11-28 / Organization
-- NousResearch/hermes-agent — Star 268,278 / MIT / 作成 2025-07-22 / 最終更新 2026-12-04 / Organization
-- Graphify-Labs/graphify — Star 156,978 / Apache-2.0 / 作成 2026-04-03 / 最終更新 2026-12-03 / Organization
-- garrytan/gstack — Star 142,491 / MIT / 作成 2026-03-11 / 最終更新 2026-12-04 / User
+- affaan-m/ECC — Star 316,486 / MIT / 作成 2026-01-18 / 最終更新 2026-12-01 / User
+- deepseek-ai/deepseek-harness — Star 290,947 / MIT / 作成 2026-08-13 / 最終更新 2026-11-28 / Organization
+- NousResearch/hermes-agent — Star 268,324 / MIT / 作成 2025-07-22 / 最終更新 2026-12-04 / Organization
+- Graphify-Labs/graphify — Star 157,041 / Apache-2.0 / 作成 2026-04-03 / 最終更新 2026-12-03 / Organization
+- garrytan/gstack — Star 142,510 / MIT / 作成 2026-03-11 / 最終更新 2026-12-04 / User
 
 ※ 第三者製のスキル／ツールです。**導入前に信頼性チェック（コード目視・作者・ライセンス）を。** Star数が多くても安全の保証にはなりません。
 
